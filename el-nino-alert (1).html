@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Niño Weather Alert</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        .alert-container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: linear-gradient(135deg, #fff5e6 0%, #fff9f0 100%);
+            border-left: 6px solid #ff9800;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .alert-header {
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+            color: white;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .alert-icon {
+            font-size: 40px;
+            flex-shrink: 0;
+        }
+
+        .alert-title {
+            flex: 1;
+        }
+
+        .alert-title h1 {
+            font-size: 28px;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .alert-status {
+            font-size: 14px;
+            opacity: 0.95;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .alert-content {
+            padding: 32px;
+        }
+
+        .section {
+            margin-bottom: 28px;
+        }
+
+        .section h2 {
+            color: #ff9800;
+            font-size: 20px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-icon {
+            font-size: 24px;
+        }
+
+        .section p {
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .section ul {
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        .section li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .highlight-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 16px;
+            margin: 16px 0;
+            border-radius: 4px;
+        }
+
+        .highlight-box strong {
+            color: #e65100;
+        }
+
+        .regional-impacts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .impact-card {
+            background: white;
+            border-radius: 6px;
+            padding: 16px;
+            border: 1px solid #ffe0b2;
+        }
+
+        .impact-card h3 {
+            color: #ff9800;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .impact-card p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .action-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+
+        .action-box h3 {
+            color: #2e7d32;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .action-box ul {
+            margin-left: 20px;
+        }
+
+        .action-box li {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ff9800;
+            color: white;
+            padding: 14px 28px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-top: 16px;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .cta-button:hover {
+            background: #f57c00;
+        }
+
+        .footer-note {
+            text-align: center;
+            padding: 16px;
+            background: #f5f5f5;
+            border-top: 1px solid #e0e0e0;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .resources {
+            background: #f0f8ff;
+            border-left: 4px solid #2196f3;
+            padding: 16px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+
+        .resources h4 {
+            color: #1565c0;
+            margin-bottom: 8px;
+        }
+
+        .resources a {
+            color: #1976d2;
+            text-decoration: none;
+        }
+
+        .resources a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .alert-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .alert-title h1 {
+                font-size: 24px;
+            }
+
+            .alert-content {
+                padding: 20px;
+            }
+
+            .regional-impacts {
+                grid-template-columns: 1fr;
+            }
+
+            .section h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="alert-container">
+        <div class="alert-header">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-title">
+                <h1>El Niño Weather Alert</h1>
+                <div class="alert-status">Active Advisory</div>
+            </div>
+        </div>
+
+        <div class="alert-content">
+            <!-- What is El Niño Section -->
+            <div class="section">
+                <h2><span class="section-icon">🌊</span>What is El Niño?</h2>
+                <p>
+                    <strong>El Niño</strong> is a natural climate pattern that develops when unusually warm water spreads across the central and eastern tropical Pacific Ocean. El Niño conditions are currently present and expected to strengthen into the Northern Hemisphere winter 2026-27. This warming of the ocean disrupts global weather patterns and can influence temperatures and rainfall patterns thousands of miles away.
+                </p>
+                <p>
+                    <strong>Current Outlook:</strong> A strong El Niño event is likely to develop and remain in place through late 2026, with potentially severe climate impacts extending into 2027.
+                </p>
+            </div>
+
+            <!-- Expected Impacts Section -->
+            <div class="section">
+                <h2><span class="section-icon">🌪️</span>Expected Weather Impacts</h2>
+                <p>El Niño can affect weather patterns globally. Here are the key impacts to expect:</p>
+
+                <div class="regional-impacts">
+                    <div class="impact-card">
+                        <h3>Southern United States</h3>
+                        <p>Stormier weather is more likely with increased chances of both rain and snow</p>
+                    </div>
+                    <div class="impact-card">
+                        <h3>Global Temperatures</h3>
+                        <p>A strong El Niño would drive up average global temperatures</p>
+                    </div>
+                    <div class="impact-card">
+                        <h3>Coastal Areas</h3>
+                        <p>High tide flooding could become a higher risk in parts of the U.S., especially on the West Coast</p>
+                    </div>
+                    <div class="impact-card">
+                        <h3>Pacific Northwest</h3>
+                        <p>Expected to experience drier conditions during the winter season</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Good News for Atlantic:</strong> On the eastern side of the U.S., El Niño makes it harder for hurricanes to form in the Atlantic Ocean, so they often coincide with less severe hurricane seasons.
+                </div>
+            </div>
+
+            <!-- Preparation Advice Section -->
+            <div class="section">
+                <h2><span class="section-icon">✓</span>How to Prepare</h2>
+                <div class="action-box">
+                    <h3>Recommended Actions for All Visitors & Residents</h3>
+                    <ul>
+                        <li><strong>Monitor Weather Updates:</strong> Check official weather reports regularly during the coming months, especially as we enter fall and winter</li>
+                        <li><strong>Prepare for Potential Flooding:</strong> Clear drainage systems, maintain gutters, and have emergency supplies ready</li>
+                        <li><strong>Stock Emergency Supplies:</strong> Keep flashlights, batteries, first aid kits, and bottled water on hand</li>
+                        <li><strong>Secure Outdoor Items:</strong> Ensure outdoor furniture, equipment, and vegetation are secure against potential storms</li>
+                        <li><strong>Review Home Insurance:</strong> Verify your coverage includes protection from flooding and weather-related damage</li>
+                        <li><strong>Plan Transportation:</strong> Be prepared for potential weather-related delays and hazardous road conditions</li>
+                        <li><strong>Stay Connected:</strong> Sign up for weather alerts and notifications from official sources</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- If Caught in Storm Section -->
+            <div class="section">
+                <h2><span class="section-icon">🚨</span>If You're Caught in a Storm</h2>
+                <p>
+                    If you find yourself outdoors or in a situation where El Niño-related severe weather catches you by surprise, follow these critical safety steps:
+                </p>
+
+                <div class="action-box" style="background: #ffebee; border-left-color: #d32f2f;">
+                    <h3 style="color: #c62828;">Immediate Safety Steps</h3>
+                    <ul>
+                        <li><strong>Seek Shelter Immediately:</strong> Get indoors or into a sturdy building as quickly as possible. Avoid open areas, tall objects, and isolated structures</li>
+                        <li><strong>Stay Away from Windows:</strong> Move to an interior room, basement, or interior hallway on the lowest floor, away from windows and glass doors</li>
+                        <li><strong>Avoid Flooded Areas:</strong> Never attempt to drive or walk through flooded roads or water-covered areas—<em>Turn Around, Don't Drown</em></li>
+                        <li><strong>Don't Use Elevators:</strong> In buildings, use stairs instead of elevators in case of power loss</li>
+                        <li><strong>Stay Indoors Until Safe:</strong> Wait for official all-clear messages before venturing outside</li>
+                    </ul>
+                </div>
+
+                <div style="background: white; border-radius: 6px; padding: 16px; border: 1px solid #ffe0b2; margin: 16px 0;">
+                    <h3 style="color: #ff9800; margin-bottom: 12px;">🚗 If You're Driving</h3>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Pull Over Safely:</strong> Move to the side of the road or a parking area away from power lines and trees</li>
+                        <li><strong>Stay in Your Vehicle:</strong> Keep doors locked, turn on hazard lights, and remain buckled in your seat</li>
+                        <li><strong>Avoid Water:</strong> Never drive through flooded areas. If water is on the road, find an alternate route</li>
+                        <li><strong>Stay Alert:</strong> Listen to local radio or weather updates on your phone for guidance</li>
+                        <li><strong>Wait It Out:</strong> Only resume driving once the storm has passed and roads are clear</li>
+                    </ul>
+                </div>
+
+                <div style="background: white; border-radius: 6px; padding: 16px; border: 1px solid #ffe0b2; margin: 16px 0;">
+                    <h3 style="color: #ff9800; margin-bottom: 12px;">🏠 If You're at Home</h3>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Go to Your Safe Room:</strong> Move to a basement, interior hallway, or closet on the lowest floor</li>
+                        <li><strong>Gather Loved Ones:</strong> Bring family members and pets with you</li>
+                        <li><strong>Protect Yourself:</strong> Cover your head and neck with your hands or a helmet if available</li>
+                        <li><strong>Stay Away from Doors & Windows:</strong> Avoid areas facing the wind or with large windows</li>
+                        <li><strong>Keep Essentials Nearby:</strong> Have a flashlight, phone, water, and first aid kit in your safe room</li>
+                    </ul>
+                </div>
+
+                <div style="background: white; border-radius: 6px; padding: 16px; border: 1px solid #ffe0b2; margin: 16px 0;">
+                    <h3 style="color: #ff9800; margin-bottom: 12px;">📱 After the Storm Passes</h3>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Check for Injuries:</strong> Assess yourself and others for injuries. Call 911 if medical help is needed</li>
+                        <li><strong>Stay Out of Damaged Areas:</strong> Avoid standing water, downed power lines, and debris</li>
+                        <li><strong>Document Damage:</strong> Take photos of property damage for insurance purposes</li>
+                        <li><strong>Listen to Authorities:</strong> Follow evacuation orders and guidance from local emergency management</li>
+                        <li><strong>Help Others Safely:</strong> Only offer assistance if it can be done safely; don't put yourself at risk</li>
+                        <li><strong>Report Hazards:</strong> Notify local authorities of downed power lines or other dangerous conditions</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>🆘 Emergency Contact:</strong> If you or someone else needs immediate help, always call 911. Text-to-911 is available in many areas for those who cannot call. Keep this number accessible at all times.
+                </div>
+            </div>
+
+            <!-- Stay Informed Section -->
+            <div class="section">
+                <h2><span class="section-icon">📢</span>Stay Updated</h2>
+                <p>
+                    Weather patterns can change, and forecasts are refined as conditions develop. It's essential to remain informed about the latest El Niño developments and regional weather predictions.
+                </p>
+                
+                <button class="cta-button" onclick="setupAlertReminder()">
+                    Set Up Alert Reminders
+                </button>
+
+                <div class="resources">
+                    <h4>📍 Reliable Information Sources</h4>
+                    <p>
+                        Check these authoritative sources for the latest updates:
+                    </p>
+                    <ul style="margin-left: 20px; margin-top: 8px;">
+                        <li><strong>NOAA Climate Prediction Center</strong> - Official U.S. government source for ENSO updates</li>
+                        <li><strong>National Weather Service</strong> - Regional forecasts and local weather alerts</li>
+                        <li><strong>World Meteorological Organization</strong> - Global climate information</li>
+                        <li><strong>Your Local Emergency Management Office</strong> - Community-specific guidance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Reassurance Note -->
+            <div class="highlight-box">
+                <strong>🙌 Important Reminder:</strong> While El Niño does influence weather patterns, it is a natural phenomenon that communities have successfully adapted to in the past. By staying informed and taking sensible precautions, you can protect yourself, your family, and your property. We are better prepared today than ever before.
+            </div>
+        </div>
+
+        <div class="footer-note">
+            Last Updated: June 26, 2026 | This alert will be updated as new information becomes available. 
+            Please check back regularly for the latest forecasts and guidance.
+        </div>
+    </div>
+
+    <script>
+        function setupAlertReminder() {
+            alert('Alert reminder feature: In a production environment, this would allow users to subscribe to email or SMS notifications about El Niño updates and weather alerts for their region.');
+        }
+    </script>
+</body>
+</html>
